@@ -1,7 +1,9 @@
 import { createObjectCsvWriter } from "csv-writer";
 import fs = require('fs');
+import path = require("path");
 
 import { type AdminApiClient } from "@shopify/admin-api-client";
+
 
 /**
  * Exports the top 50 customers with 'task1' and 'level:3' tags to a CSV file
@@ -9,6 +11,7 @@ import { type AdminApiClient } from "@shopify/admin-api-client";
  */
 export async function top50SpenderWithTagTask1AndLevel3ToCsv(client: AdminApiClient) {
     const dir = "reports";
+    const filename = "50TopSpenderWithTagTask1AndLevel3.csv";
     const response = await client.request(TOP_50_SPENDER_WITH_TAG_TASK1_AND_LEVEL3_QUERY);
 
     if (response.errors) {
@@ -23,7 +26,7 @@ export async function top50SpenderWithTagTask1AndLevel3ToCsv(client: AdminApiCli
         fs.mkdirSync(dir, { recursive: true });
 
         const csvWriter = createObjectCsvWriter({
-            path: "reports/50TopSpenderWithTagTask1AndLevel3.csv",
+            path: path.join(dir, filename),
             header: [
                 { id: 'customerID', title: 'CUSTOMER ID' },
                 { id: 'amountSpent', title: 'AMOUNT SPENT' }

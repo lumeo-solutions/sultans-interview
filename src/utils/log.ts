@@ -1,4 +1,5 @@
 import fs = require('fs');
+import path = require('path');
 
 /**
  * Logs an object to a JSON file in the logs directory
@@ -15,5 +16,5 @@ export default function log(obj: Record<string, unknown> | undefined, filename: 
     }
 
     fs.mkdirSync(dir, { recursive: true });
-    fs.writeFileSync(`${dir}/${filename}${fileExtension}`, JSON.stringify(obj, null, 2), 'utf8');
+    fs.writeFileSync(path.join(dir, `${filename}${fileExtension}`), JSON.stringify(obj, null, 2), 'utf8');
 }
