@@ -1,0 +1,25 @@
+{
+  "name": "sultant-interview",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "tsc && dotenv -e .env -- node dist/index.js",
+    "graphql-codegen": "dotenv -e .env -- graphql-codegen"
+  },
+  "author": "Cedrick Plante",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@shopify/admin-api-client": "^1.1.1",
+    "@shopify/api-codegen-preset": "^1.1.9",
+    "@shopify/storefront-api-client": "^1.0.9",
+    "csv-writer": "^1.6.0",
+    "dotenv": "^17.2.1",
+    "dotenv-cli": "^10.0.0",
+    "i": "^0.3.7",
+    "inquirer": "^12.9.1",
+    "npm": "^11.5.2",
+    "typescript": "^5.9.2"
+  }
+}
